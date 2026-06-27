@@ -1,0 +1,80 @@
+services:
+  - type: web
+    name: amara-live-companion
+    runtime: python
+    plan: starter
+    buildCommand: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: FIELDPRO_PUBLIC_URL
+        value: https://fieldpro-premium-saas-website.onrender.com
+      - key: APP_ENV
+        value: production
+      - key: ALLOW_DOTENV_IN_PROD
+        value: "false"
+      - key: HOST
+        value: 0.0.0.0
+      - key: LLM_PROVIDER
+        value: auto
+      - key: LLM_MODEL
+        value: mistral
+      - key: LLM_FAST_MODEL
+        value: ""
+      - key: OLLAMA_URL
+        value: http://localhost:11434
+      - key: OLLAMA_FAIL_FAST
+        value: "true"
+      - key: OLLAMA_TIMEOUT_SECONDS
+        value: "12"
+      - key: OLLAMA_MAX_WAIT_SECONDS
+        value: "30"
+      - key: OLLAMA_KEEP_ALIVE
+        value: 30m
+      - key: OLLAMA_NUM_PREDICT
+        value: "48"
+      - key: OLLAMA_NUM_PREDICT_CAP
+        value: "48"
+      - key: OLLAMA_NUM_CTX
+        value: "768"
+      - key: OLLAMA_WARMUP_ON_START
+        value: "false"
+      - key: AMARA_RESPONSE_PROFILE
+        value: fast
+      - key: AMARA_MAX_TOKENS
+        value: "120"
+      - key: AMARA_TEMPERATURE
+        value: "0.45"
+      - key: AMARA_HISTORY_WINDOW
+        value: "1"
+      - key: AMARA_MEMORY_DB
+        value: /var/data/amara_memory.sqlite3
+      - key: AMARA_OWNER_SESSION_TTL_SECONDS
+        value: "43200"
+      - key: FIELDPRO_MIN_PAYMENT_USD
+        value: "29"
+      - key: AI_HUMAN_PROVIDER
+        value: demo_video
+      - key: AI_HUMAN_PERSONA
+        value: Amara
+      - key: AMARA_DEFAULT_VOICE_HINT
+        value: Sam
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AMARA_OWNER_PIN
+        sync: false
+      - key: FIELDPRO_APPROVAL_PIN
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+    disk:
+      name: amara-data
+      mountPath: /var/data
+      sizeGB: 1
